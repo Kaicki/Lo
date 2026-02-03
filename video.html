@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Player</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    // 🔒 bloqueia acesso direto se quiser
+    if (window.top === window.self) {
+      // comente essa linha se não quiser bloquear
+      // document.body.innerHTML = "Acesso não autorizado";
+    }
+  </script>
+</head>
+<body>
+
+<h1>▶️ Assistindo</h1>
+
+<div id="player"></div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const videoId = params.get("video");
+
+  const videos = {
+    1: "https://www.w3schools.com/html/mov_bbb.mp4",
+    2: "https://www.w3schools.com/html/movie.mp4"
+  };
+
+  if (videos[videoId]) {
+    document.getElementById("player").innerHTML = `
+      <video controls autoplay width="100%">
+        <source src="${videos[videoId]}" type="video/mp4">
+      </video>
+    `;
+  } else {
+    document.getElementById("player").innerText = "Vídeo não encontrado";
+  }
+</script>
+
+</body>
+</html>
